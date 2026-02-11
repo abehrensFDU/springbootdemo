@@ -13,10 +13,10 @@
 <input id="input">
 <br><br>
 
-<button onclick="sendInput()">Submit</button> //I had to pull out the seventh grade html class project for this
+<button onclick="sendInput()">Submit</button>
 
 <h3>Response:</h3>
-<p id="output"></p> //prints the text on the output line
+<p id="output"></p>
 
 <script>
     async function sendInput() {
@@ -26,6 +26,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ userInput: value })
         });
+        //The id = output designates the output line as where it will be printed when i do getelementbyid
         //https://stackoverflow.com/questions/45018338/javascript-fetch-api-how-to-save-output-to-variable-as-an-object-not-the-prom
         const data = await response.json();
         document.getElementById("output").innerText = data.userInput;
