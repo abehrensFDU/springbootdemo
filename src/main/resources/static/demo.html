@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Demo</title>
+</head>
+<body>
+
+<h1>Demo</h1>
+
+<p>Type something:</p>
+
+<input id="input">
+<br><br>
+
+<button onclick="sendInput()">Submit</button> //I had to pull out the seventh grade html class project for this
+
+<h3>Response:</h3>
+<p id="output"></p> //prints the text on the output line
+
+<script>
+    async function sendInput() {
+        const value = document.getElementById("input").value;
+        const response = await fetch("/input", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userInput: value })
+        });
+        //https://stackoverflow.com/questions/45018338/javascript-fetch-api-how-to-save-output-to-variable-as-an-object-not-the-prom
+        const data = await response.json();
+        document.getElementById("output").innerText = data.userInput;
+
+    }
+</script>
+
+</body>
+</html>
